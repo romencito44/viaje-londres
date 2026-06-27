@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viaje a Londres — 5-12 diciembre 2026</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0B132B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Londres">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-dark: #9B0E22;
+    --navy: #0B132B;
+    --gold: #D4AF37;
+    --cream: #FAF6EE;
+    --text: #1C1C1C;
+    --card: #FFFFFF;
+    --border: #E8E0CC;
+    --muted: #6B6B6B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .tab-radio { position: absolute; opacity: 0; pointer-events: none; }
+
+  header.hero {
+    background: linear-gradient(160deg, var(--navy) 0%, #1B2A4A 60%, var(--red-dark) 130%);
+    color: #fff;
+    padding: 32px 20px 20px;
+    text-align: center;
+  }
+  header.hero h1 { margin: 0 0 6px; font-size: 1.9rem; }
+  header.hero .sub { color: var(--gold); font-weight: 600; letter-spacing: .04em; font-size: .85rem; text-transform: uppercase; }
+  header.hero .meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  header.hero .pill { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 6px 14px; font-size: .85rem; }
+  header.hero .weather-now { margin-top: 16px; font-size: 1.1rem; }
+
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    background: var(--navy);
+    position: sticky; top: 0; z-index: 10;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs label.tab-btn {
+    flex: 0 0 auto;
+    padding: 14px 16px;
+    color: #cfd3df;
+    font-size: .82rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  #radio-inicio:checked ~ .tabs label[for="radio-inicio"],
+  #radio-barrios:checked ~ .tabs label[for="radio-barrios"],
+  #radio-itinerario:checked ~ .tabs label[for="radio-itinerario"],
+  #radio-apps:checked ~ .tabs label[for="radio-apps"],
+  #radio-checklist:checked ~ .tabs label[for="radio-checklist"],
+  #radio-equipaje:checked ~ .tabs label[for="radio-equipaje"],
+  #radio-presupuesto:checked ~ .tabs label[for="radio-presupuesto"],
+  #radio-gastos:checked ~ .tabs label[for="radio-gastos"],
+  #radio-emergencias:checked ~ .tabs label[for="radio-emergencias"] {
+    color: #fff; border-bottom-color: var(--gold); background: rgba(255,255,255,.06);
+  }
+
+  .section { display: none; padding: 20px 16px 60px; max-width: 760px; margin: 0 auto; }
+  #radio-inicio:checked ~ #tab-inicio,
+  #radio-barrios:checked ~ #tab-barrios,
+  #radio-itinerario:checked ~ #tab-itinerario,
+  #radio-apps:checked ~ #tab-apps,
+  #radio-checklist:checked ~ #tab-checklist,
+  #radio-equipaje:checked ~ #tab-equipaje,
+  #radio-presupuesto:checked ~ #tab-presupuesto,
+  #radio-gastos:checked ~ #tab-gastos,
+  #radio-emergencias:checked ~ #tab-emergencias { display: block; }
+
+  h2.section-title { font-size: 1.3rem; margin: 0 0 4px; color: var(--red-dark); }
+  h3 { font-size: 1.05rem; margin: 24px 0 8px; }
+  p.lead { color: var(--muted); margin-top: 0; margin-bottom: 18px; font-size: .92rem; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  .card h4 { margin: 0 0 6px; font-size: .98rem; color: var(--red-dark); }
+  .card p { margin: 4px 0; font-size: .9rem; }
+  .warn { border-left: 4px solid var(--gold); background: #FFF8E6; }
+  .warn strong { color: #8a6d00; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: .88rem; background: var(--card); border-radius: 10px; overflow: hidden; }
+  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--navy); color: #fff; font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; }
+  tr:last-child td { font-weight: 700; }
+
+  a.maps-link { color: var(--red-dark); text-decoration: none; font-weight: 600; }
+  a.maps-link:hover { text-decoration: underline; }
+
+  .day-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+  .day-card .day-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .day-card .day-head .num { background: var(--red); color: #fff; border-radius: 8px; padding: 3px 10px; font-weight: 700; font-size: .85rem; }
+  .day-card .day-head .date { color: var(--muted); font-size: .85rem; }
+  .day-card .clima { font-size: .8rem; color: var(--muted); margin-bottom: 8px; }
+  .day-card .franja { margin: 6px 0; font-size: .92rem; }
+  .day-card .franja b { color: var(--red-dark); }
+  .day-card .tip { margin-top: 10px; font-size: .85rem; background: #F3F0E4; border-radius: 8px; padding: 8px 10px; }
+
+  .checklist-group { margin-bottom: 18px; }
+  .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--border); font-size: .92rem; }
+  .check-item input[type="checkbox"] { width: 22px; height: 22px; min-width: 22px; margin-top: 1px; accent-color: var(--red); }
+  .counter-badge { display: inline-block; background: var(--navy); color: #fff; border-radius: 999px; padding: 2px 10px; font-size: .78rem; margin-left: 8px; }
+
+  .tracker-table input { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 5px; font-size: .85rem; }
+  .tracker-table td { padding: 5px; }
+  button.btn { background: var(--red); color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-size: .9rem; font-weight: 600; cursor: pointer; min-height: 44px; }
+  button.btn:hover { background: var(--red-dark); }
+  button.btn.secondary { background: var(--navy); }
+  .row-flex { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .row-flex input, .row-flex select { padding: 9px; border: 1px solid var(--border); border-radius: 8px; font-size: .9rem; min-height: 38px; }
+
+  footer { text-align: center; padding: 24px 16px 40px; color: var(--muted); font-size: .8rem; }
+
+  @media (prefers-color-scheme: dark) {
+    body { background: #11141C; color: #EDEDED; }
+    .card, table, .day-card { background: #1B1F2A; border-color: #2C3142; }
+    th { background: #060A16; }
+    td, th { border-color: #2C3142; }
+    .warn { background: #2A2410; }
+    .day-card .tip { background: #232842; }
+    .tracker-table input, .row-flex input, .row-flex select { background: #11141C; color: #EDEDED; border-color: #2C3142; }
+    .counter-badge { background: var(--red); }
+  }
+
+  @media print {
+    .no-print, .tabs, .tracker, .split-calc { display: none !important; }
+    .section { display: block !important; padding: 6px 0; }
+    a[href]::after { content: ''; }
+    body { font-size: 11px; color: #000; background: #fff; }
+    .day-card, .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<input type="radio" name="tabs" id="radio-inicio" class="tab-radio" checked>
+<input type="radio" name="tabs" id="radio-barrios" class="tab-radio">
+<input type="radio" name="tabs" id="radio-itinerario" class="tab-radio">
+<input type="radio" name="tabs" id="radio-apps" class="tab-radio">
+<input type="radio" name="tabs" id="radio-checklist" class="tab-radio">
+<input type="radio" name="tabs" id="radio-equipaje" class="tab-radio">
+<input type="radio" name="tabs" id="radio-presupuesto" class="tab-radio">
+<input type="radio" name="tabs" id="radio-gastos" class="tab-radio">
+<input type="radio" name="tabs" id="radio-emergencias" class="tab-radio">
+
+<header class="hero">
+  <div class="sub">Organizador de Viajes</div>
+  <h1>🎄 Londres</h1>
+  <div class="meta">
+    <span class="pill">📅 5 → 12 dic 2026 · 7 noches</span>
+    <span class="pill">👫 Pareja</span>
+    <span class="pill">💶 500€ (sin vuelos ni hotel)</span>
+  </div>
+  <div class="weather-now">🌡️ Clima habitual en diciembre: 3°C – 8°C · lluvia probable ~9 días del mes</div>
+</header>
+
+<nav class="tabs no-print">
+  <label class="tab-btn" for="radio-inicio">Inicio</label>
+  <label class="tab-btn" for="radio-barrios">Barrios</label>
+  <label class="tab-btn" for="radio-itinerario">Itinerario</label>
+  <label class="tab-btn" for="radio-apps">Apps</label>
+  <label class="tab-btn" for="radio-checklist">Checklist</label>
+  <label class="tab-btn" for="radio-equipaje">Equipaje</label>
+  <label class="tab-btn" for="radio-presupuesto">Presupuesto</label>
+  <label class="tab-btn" for="radio-gastos">Gastos</label>
+  <label class="tab-btn" for="radio-emergencias">Emergencias</label>
+</nav>
+
+<!-- 1. INICIO: requisitos + clima -->
+<section class="section" id="tab-inicio">
+  <h2 class="section-title">Requisitos de entrada al Reino Unido</h2>
+  <p class="lead">Para ciudadanos españoles, post-Brexit. Verificar siempre en fuente oficial antes de viajar.</p>
+
+  <div class="grid2">
+    <div class="card warn">
+      <h4>⚠️ ETA obligatoria</h4>
+      <p>Desde el 2 de abril de 2025 es obligatoria la <b>Electronic Travel Authorisation (ETA)</b> para ciudadanos de la UE. Desde el 25 de febrero de 2026 su control es estricto: no se permite embarcar sin la ETA ya aprobada.</p>
+      <p>Coste: <b>£20</b> por persona (sube desde el 8 de abril de 2026). Válida 2 años o hasta que caduque el pasaporte. Se solicita en la app <b>UK ETA</b> o en gov.uk — resolución en ~3 días laborables, pero pide márgen de 1-2 semanas.</p>
+    </div>
+    <div class="card">
+      <h4>📘 Documentación</h4>
+      <p>El <b>DNI ya no es válido</b> para entrar al Reino Unido. Es obligatorio viajar con <b>pasaporte en vigor</b> (comprobar que cubre la duración del viaje).</p>
+    </div>
+    <div class="card">
+      <h4>💉 Vacunas</h4>
+      <p>No hay vacunas obligatorias para viajeros desde España.</p>
+    </div>
+    <div class="card">
+      <h4>🛡️ Seguro de viaje</h4>
+      <p>No obligatorio, pero muy recomendable: la sanidad pública (NHS) no es gratuita para turistas en la mayoría de servicios tras el Brexit.</p>
+    </div>
+    <div class="card">
+      <h4>💷 Moneda y pagos</h4>
+      <p>Libra esterlina (GBP). El pago contactless (tarjeta/móvil) es prácticamente universal, incluso en el transporte público — apenas se necesita efectivo.</p>
+    </div>
+    <div class="card">
+      <h4>📶 SIM / conectividad</h4>
+      <p>El roaming UE no cubre Reino Unido tras el Brexit — revisa las condiciones de tu operador o usa una eSIM (Holafly, Airalo) para datos sin sorpresas.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">El tiempo en diciembre</h2>
+  <p class="lead">El viaje está a más de 14 días — se usan datos climáticos históricos. Vuelve a esta sección cuando falten ~2 semanas para consultar la previsión real.</p>
+  <table>
+    <tr><th>Dato</th><th>Valor habitual</th></tr>
+    <tr><td>Temperatura máxima media</td><td>~8°C</td></tr>
+    <tr><td>Temperatura mínima media</td><td>~3°C</td></tr>
+    <tr><td>Días de lluvia en el mes</td><td>~9 de 31</td></tr>
+    <tr><td>Cielo nuboso o muy nuboso</td><td>~72% del tiempo</td></tr>
+    <tr><td>Posibilidad de nieve</td><td>Baja pero posible</td></tr>
+  </table>
+  <p class="lead">Recomendación: abrigo de invierno impermeable, capas, bufanda, guantes y calzado impermeable — ver pestaña <b>Equipaje</b>.</p>
+
+  <h2 class="section-title">🎄 Eventos durante tu viaje</h2>
+  <div class="card">
+    <h4>Winter Wonderland — Hyde Park</h4>
+    <p>Mercado y feria navideña gigante, abierto del 14 nov al 1 ene (excepto 25 dic). Entrada gratuita, atracciones y pista de hielo de pago.</p>
+  </div>
+  <div class="card">
+    <h4>Mercadillos navideños</h4>
+    <p>Southbank Centre Winter Market, Leicester Square Christmas Market y Camden coinciden con tus fechas — luces, casetas de madera, vino caliente.</p>
+  </div>
+</section>
+
+<!-- 2. BARRIOS -->
+<section class="section" id="tab-barrios">
+  <h2 class="section-title">Guía de barrios</h2>
+  <p class="lead">Precios de alojamiento orientativos por noche (no incluidos en vuestro presupuesto de 500€, que excluye hotel).</p>
+
+  <div class="card">
+    <h4>Westminster</h4>
+    <p><b>Ambiente:</b> el corazón turístico — Big Ben, Parliament, Westminster Abbey a pie.</p>
+    <p><b>Precio medio:</b> 150-250€/noche</p>
+    <p><b>Cerca de:</b> Big Ben, London Eye, St James's Park, South Bank.</p>
+    <p><b>Ideal si:</b> es vuestra primera vez y queréis los iconos a un paseo.</p>
+  </div>
+  <div class="card">
+    <h4>Covent Garden &amp; Soho</h4>
+    <p><b>Ambiente:</b> teatros, restaurantes, vida nocturna — el West End en estado puro.</p>
+    <p><b>Precio medio:</b> 140-220€/noche</p>
+    <p><b>Cerca de:</b> Covent Garden Market, Leicester Square, Chinatown, Trafalgar Square.</p>
+    <p><b>Ideal si:</b> queréis salir a cenar y de fiesta sin coger transporte.</p>
+  </div>
+  <div class="card">
+    <h4>South Bank &amp; Borough</h4>
+    <p><b>Ambiente:</b> orilla del Támesis, gastronómico, vistas a Tower Bridge y The Shard.</p>
+    <p><b>Precio medio:</b> 110-180€/noche</p>
+    <p><b>Cerca de:</b> Borough Market, Tate Modern, The Shard, Tower Bridge.</p>
+    <p><b>Ideal si:</b> priorizáis buena comida y paseos junto al río.</p>
+  </div>
+  <div class="card">
+    <h4>Shoreditch</h4>
+    <p><b>Ambiente:</b> moderno, arte urbano, bares de diseño — más asequible que el centro.</p>
+    <p><b>Precio medio:</b> 90-150€/noche</p>
+    <p><b>Cerca de:</b> Sky Garden, City de Londres, buena conexión a Camden y al centro.</p>
+    <p><b>Ideal si:</b> buscáis ambiente joven y cuidar el presupuesto.</p>
+  </div>
+  <div class="card">
+    <h4>Notting Hill</h4>
+    <p><b>Ambiente:</b> casas de colores, boutiques, más residencial y tranquilo.</p>
+    <p><b>Precio medio:</b> 100-170€/noche</p>
+    <p><b>Cerca de:</b> Portobello Road Market, Hyde Park.</p>
+    <p><b>Ideal si:</b> preferís un ambiente más relajado fuera del bullicio total.</p>
+  </div>
+
+  <div class="card" style="border-color: var(--gold); border-width: 2px;">
+    <h4>💡 Para vuestro perfil</h4>
+    <p>Pareja con presupuesto ajustado (500€ sin vuelos/hotel): os recomendamos <b>Shoreditch</b> o <b>South Bank</b> — buena conexión en metro a todo, ambiente con carácter y precios más razonables que Westminster o Mayfair.</p>
+  </div>
+</section>
+
+<!-- 3. ITINERARIO -->
+<section class="section" id="tab-itinerario">
+  <h2 class="section-title">Itinerario día a día</h2>
+  <p class="lead">8 días — combina los iconos imprescindibles con varios mercadillos navideños y prioriza atracciones gratuitas para ajustarse al presupuesto.</p>
+
+  <div class="day-card">
+    <div class="day-head"><span class="num">Día 1</span><span class="date">Sábado 5 dic — Llegada</span></div>
+    <div class="franja"><b>Tarde:</b> Llegada, check-in y configuración de tarjeta contactless para el metro.</div>
+    <div class="franja"><b>Noche:</b> Cena tranquila en un pub cerca del alojamiento.</div>
+    <div class="tip">💡 Activa el pago contactless de tu tarjeta antes de aterrizar — el metro de Londres lo acepta directamente, no hace falta sacar billete.</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-head"><span class="num">Día 2</span><span class="date">Domingo 6 dic — Westminster &amp; South Bank</span></div>
+    <div class="clima">🌡️ ~7°C / 2°C · posibilidad de lluvia</div>
+    <div class="franja"><b>Mañana:</b> <a class="maps-link" href="https://maps.google.com/?q=51.5007042,-0.1245721" target="_blank">Big Ben 📍</a> y exterior de las Houses of Parliament, <a class="maps-link" href="https://maps.google.com/?q=51.499399,-0.127391" target="_blank">Westminster Abbey 📍</a> (exterior gratis, interior de pago ~34€).</div>
+    <div class="franja"><b>Comida:</b> <a class="maps-link" href="https://maps.google.com/?q=51.5055815,-0.0901984" target="_blank">Borough Market 📍</a> — street food variado.</div>
+    <div class="franja"><b>Tarde:</b> Paseo por South Bank, vistas a <a class="maps-link" href="https://maps.google.com/?q=51.5033416,-0.1196765" target="_blank">London Eye 📍</a> (subir es opcional y de pago, ~35€).</div>
+    <div class="franja"><b>Noche:</b> <a class="maps-link" href="https://maps.google.com/?q=51.5057791,-0.116787" target="_blank">Southbank Centre Christmas Market 📍</a> — vino caliente y luces.</div>
+    <div class="tip">💡 Las vistas exteriores de Big Ben y Westminster Abbey son gratis y de las mejores fotos del viaje — no es imprescindible pagar entrada.</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-head"><span class="num">Día 3</span><span class="date">Lunes 7 dic — Tower &amp; City</span></div>
+    <div class="clima">🌡️ ~7°C / 3°C · nuboso</div>
+    <div class="franja"><b>Mañana:</b> <a class="maps-link" href="https://maps.google.com/?q=51.508217,-0.0761879" target="_blank">Tower of London 📍</a> (exterior gratis; Joyas de la Corona ~40€) y <a class="maps-link" href="https://maps.google.com/?q=51.5055158,-0.0753665" target="_blank">Tower Bridge 📍</a>.</div>
+    <div class="franja"><b>Comida:</b> pub cerca de la Torre.</div>
+    <div class="franja"><b>Tarde:</b> <a class="maps-link" href="https://maps.google.com/?q=51.5137872,-0.0984506" target="_blank">St Paul's Cathedral 📍</a> (exterior) y <a class="maps-link" href="https://maps.google.com/?q=51.51127,-0.0835396" target="_blank">Sky Garden 📍</a> — mirador gratuito con reserva previa online.</div>
+    <div class="franja"><b>Noche:</b> Cena en la City.</div>
+    <div class="tip">⚠️ Reserva la entrada gratuita de Sky Garden con semanas de antelación — las franjas se agotan rápido.</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-head"><span class="num">Día 4</span><span class="date">Martes 8 dic — Museos &amp; West End</span></div>
+    <div class="clima">🌡️ ~6°C / 2°C</div>
+    <div class="franja"><b>Mañana:</b> <a class="maps-link" href="https://maps.google.com/?q=51.5193118,-0.1267051" target="_blank">British Museum 📍</a> — entrada gratuita.</div>
+    <div class="franja"><b>Comida:</b> <a class="maps-link" href="https://maps.google.com/?q=51.5116245,-0.1305023" target="_blank">Chinatown 📍</a> — opciones económicas.</div>
+    <div class="franja"><b>Tarde:</b> <a class="maps-link" href="https://maps.google.com/?q=51.5119791,-0.1227413" target="_blank">Covent Garden Market 📍</a>, <a class="maps-link" href="https://maps.google.com/?q=51.5099653,-0.1302622" target="_blank">Leicester Square Christmas Market 📍</a>.</div>
+    <div class="franja"><b>Noche:</b> Paseo por Soho iluminado, cena en la zona.</div>
+    <div class="tip">💡 El British Museum y la National Gallery son gratuitos — perfectos para un presupuesto ajustado.</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-head"><span class="num">Día 5</span><span class="date">Miércoles 9 dic — Camden &amp; norte de Londres</span></div>
+    <div class="clima">🌡️ ~6°C / 1°C</div>
+    <div class="franja"><b>Mañana:</b> <a class="maps-link" href="https://maps.google.com/?q=51.5423781,-0.1471949" target="_blank">Camden Market 📍</a> y paseo por <a class="maps-link" href="https://maps.google.com/?q=51.5417409,-0.143977" target="_blank">Regent's Canal 📍</a>.</div>
+    <div class="franja"><b>Comida:</b> puestos de street food en Camden.</div>
+    <div class="franja"><b>Tarde:</b> <a class="maps-link" href="https://maps.google.com/?q=51.539048,-0.1624569" target="_blank">Primrose Hill 📍</a> — vistas gratuitas del skyline.</div>
+    <div class="franja"><b>Noche:</b> Cena relajada cerca del alojamiento.</div>
+    <div class="tip">💡 Primrose Hill al atardecer tiene una de las mejores vistas gratuitas de Londres.</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-head"><span class="num">Día 6</span><span class="date">Jueves 10 dic — Hyde Park &amp; Notting Hill</span></div>
+    <div class="clima">🌡️ ~7°C / 2°C</div>
+    <div class="franja"><b>Mañana:</b> <a class="maps-link" href="https://maps.google.com/?q=51.5074889,-0.1622074" target="_blank">Winter Wonderland, Hyde Park 📍</a> — entrada gratis, atracciones de pago.</div>
+    <div class="franja"><b>Comida:</b> cerca de Hyde Park.</div>
+    <div class="franja"><b>Tarde:</b> <a class="maps-link" href="https://maps.google.com/?q=51.5109995,-0.2055267" target="_blank">Notting Hill 📍</a> y <a class="maps-link" href="https://maps.google.com/?q=51.5160858,-0.2051174" target="_blank">Portobello Road Market 📍</a>.</div>
+    <div class="franja"><b>Noche:</b> <a class="maps-link" href="https://maps.google.com/?q=51.5008349,-0.1430045" target="_blank">Buckingham Palace 📍</a> iluminado y <a class="maps-link" href="https://maps.google.com/?q=51.5031295,-0.133165" target="_blank">St James's Park 📍</a>.</div>
+    <div class="tip">⚠️ Winter Wonderland se llena mucho por la tarde/fin de semana — id a primera hora si queréis evitar colas.</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-head"><span class="num">Día 7</span><span class="date">Viernes 11 dic — Greenwich &amp; Shoreditch</span></div>
+    <div class="clima">🌡️ ~6°C / 2°C</div>
+    <div class="franja"><b>Mañana:</b> Excursión a <a class="maps-link" href="https://maps.google.com/?q=51.4773623,-0.0008456" target="_blank">Greenwich (Royal Observatory) 📍</a> — línea del meridiano y vistas del skyline desde el parque.</div>
+    <div class="franja"><b>Comida:</b> Greenwich Market.</div>
+    <div class="franja"><b>Tarde:</b> Vuelta en DLR o Thames Clipper, paseo de arte urbano en <a class="maps-link" href="https://maps.google.com/?q=51.5266694,-0.0798926" target="_blank">Shoreditch 📍</a>.</div>
+    <div class="franja"><b>Noche:</b> Cena y copas en Shoreditch.</div>
+    <div class="tip">💡 El patio del Royal Observatory y el parque de Greenwich son gratis; solo el interior del observatorio es de pago.</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-head"><span class="num">Día 8</span><span class="date">Sábado 12 dic — Vuelta</span></div>
+    <div class="franja"><b>Mañana:</b> Último paseo, café y compras rápidas en <a class="maps-link" href="https://maps.google.com/?q=51.5135105,-0.1577922" target="_blank">Oxford Street 📍</a>.</div>
+    <div class="franja"><b>Mediodía:</b> Recoger maletas y check-out.</div>
+    <div class="franja"><b>Tarde:</b> Traslado al aeropuerto.</div>
+    <div class="tip">⚠️ Calculad al menos 3h de margen antes del vuelo — diciembre es temporada alta y los controles de seguridad van más lentos.</div>
+  </div>
+</section>
+
+<!-- 4. APPS -->
+<section class="section" id="tab-apps">
+  <h2 class="section-title">Apps a descargar antes de salir</h2>
+
+  <h3>🚇 Transporte</h3>
+  <div class="card"><p><b>Citymapper</b> — rutas en tiempo real combinando metro, bus y a pie. La app que más usan los propios londinenses.</p></div>
+  <div class="card"><p><b>TfL Go</b> — app oficial de Transport for London: estado de líneas, accesibilidad, tiempos de espera.</p></div>
+
+  <h3>🗺️ Mapas</h3>
+  <div class="card"><p><b>Google Maps</b> — descarga el mapa offline de Londres antes de salir (Ajustes → Mapas sin conexión).</p></div>
+
+  <h3>💰 Dinero</h3>
+  <div class="card"><p><b>Revolut o Wise</b> — pagar en libras sin comisión de cambio, ideal con presupuesto ajustado.</p></div>
+  <div class="card"><p>App de tu banco — activa notificaciones de pago para llevar control en tiempo real del gasto.</p></div>
+
+  <h3>✈️ Viaje</h3>
+  <div class="card"><p>App de tu aerolínea y de tu alojamiento (Booking/Airbnb) — embarque y check-in digital.</p></div>
+
+  <h3>🚑 Emergencias / salud</h3>
+  <div class="card"><p>App de tu seguro de viaje — asistencia y parte de incidencias desde el móvil.</p></div>
+
+  <h3>📍 Específicas de Londres</h3>
+  <div class="card"><p><b>Too Good To Go</b> — comida de restaurantes y panaderías con grandes descuentos por excedente, muy útil para ahorrar en comidas.</p></div>
+  <div class="card"><p><b>National Rail</b> — si hacéis alguna excursión en tren fuera de la red de metro.</p></div>
+</section>
+
+<!-- 5. CHECKLIST -->
+<section class="section" id="tab-checklist">
+  <h2 class="section-title">Checklist pre-viaje</h2>
+
+  <div class="checklist-group">
+    <h3>Con 1-2 meses <span class="counter-badge" data-counter-group="g1">0/5</span></h3>
+    <label class="check-item"><input type="checkbox" data-id="c1" data-group="g1"> Reservar vuelos y alojamiento</label>
+    <label class="check-item"><input type="checkbox" data-id="c2" data-group="g1"> Tramitar la ETA (£20/persona, app UK ETA o gov.uk)</label>
+    <label class="check-item"><input type="checkbox" data-id="c3" data-group="g1"> Contratar seguro de viaje</label>
+    <label class="check-item"><input type="checkbox" data-id="c4" data-group="g1"> Comprobar vigencia del pasaporte (DNI no es válido en UK)</label>
+    <label class="check-item"><input type="checkbox" data-id="c5" data-group="g1"> Pedir días libres en el trabajo</label>
+  </div>
+
+  <div class="checklist-group">
+    <h3>Con 1-2 semanas <span class="counter-badge" data-counter-group="g2">0/6</span></h3>
+    <label class="check-item"><input type="checkbox" data-id="c6" data-group="g2"> Guardar confirmación de la ETA y reservas (móvil + PDF)</label>
+    <label class="check-item"><input type="checkbox" data-id="c7" data-group="g2"> Avisar al banco del viaje al extranjero</label>
+    <label class="check-item"><input type="checkbox" data-id="c8" data-group="g2"> Descargar Google Maps offline de Londres</label>
+    <label class="check-item"><input type="checkbox" data-id="c9" data-group="g2"> Descargar Citymapper, TfL Go y Too Good To Go</label>
+    <label class="check-item"><input type="checkbox" data-id="c10" data-group="g2"> Comprar adaptador de enchufe tipo G</label>
+    <label class="check-item"><input type="checkbox" data-id="c11" data-group="g2"> Reservar entrada gratuita a Sky Garden</label>
+  </div>
+
+  <div class="checklist-group">
+    <h3>El día antes <span class="counter-badge" data-counter-group="g3">0/4</span></h3>
+    <label class="check-item"><input type="checkbox" data-id="c12" data-group="g3"> Cargar todos los dispositivos</label>
+    <label class="check-item"><input type="checkbox" data-id="c13" data-group="g3"> Hacer la maleta (ver lista de equipaje)</label>
+    <label class="check-item"><input type="checkbox" data-id="c14" data-group="g3"> Guardar pasaporte, ETA y reservas en el móvil</label>
+    <label class="check-item"><input type="checkbox" data-id="c15" data-group="g3"> Confirmar traslado al aeropuerto</label>
+  </div>
+</section>
+
+<!-- 6. EQUIPAJE -->
+<section class="section" id="tab-equipaje">
+  <h2 class="section-title">Lista de equipaje</h2>
+  <p class="lead">Pensada para frío y posible lluvia (3-8°C).</p>
+
+  <div class="checklist-group">
+    <h3>Documentación <span class="counter-badge" data-counter-group="e1">0/4</span></h3>
+    <label class="check-item"><input type="checkbox" data-id="e1" data-group="e1"> ⭐ Pasaporte en vigor</label>
+    <label class="check-item"><input type="checkbox" data-id="e2" data-group="e1"> ⭐ Confirmación de la ETA</label>
+    <label class="check-item"><input type="checkbox" data-id="e3" data-group="e1"> Seguro de viaje</label>
+    <label class="check-item"><input type="checkbox" data-id="e4" data-group="e1"> Reservas de vuelo/alojamiento</label>
+  </div>
+
+  <div class="checklist-group">
+    <h3>Ropa <span class="counter-badge" data-counter-group="e2">0/6</span></h3>
+    <label class="check-item"><input type="checkbox" data-id="e5" data-group="e2"> ⭐ Abrigo de invierno impermeable</label>
+    <label class="check-item"><input type="checkbox" data-id="e6" data-group="e2"> ⭐ Jerséis / capas térmicas</label>
+    <label class="check-item"><input type="checkbox" data-id="e7" data-group="e2"> ⭐ Bufanda, gorro y guantes</label>
+    <label class="check-item"><input type="checkbox" data-id="e8" data-group="e2"> Pantalones resistentes al frío</label>
+    <label class="check-item"><input type="checkbox" data-id="e9" data-group="e2"> Calcetines térmicos</label>
+    <label class="check-item"><input type="checkbox" data-id="e10" data-group="e2"> [si aplica] Ropa algo más formal para una cena especial</label>
+  </div>
+
+  <div class="checklist-group">
+    <h3>Calzado <span class="counter-badge" data-counter-group="e3">0/2</span></h3>
+    <label class="check-item"><input type="checkbox" data-id="e11" data-group="e3"> ⭐ Botas o zapatillas impermeables y cómodas para caminar mucho</label>
+    <label class="check-item"><input type="checkbox" data-id="e12" data-group="e3"> Calzado de repuesto</label>
+  </div>
+
+  <div class="checklist-group">
+    <h3>Higiene y salud <span class="counter-badge" data-counter-group="e4">0/3</span></h3>
+    <label class="check-item"><input type="checkbox" data-id="e13" data-group="e4"> Crema hidratante (calefacción interior reseca la piel)</label>
+    <label class="check-item"><input type="checkbox" data-id="e14" data-group="e4"> Protector labial</label>
+    <label class="check-item"><input type="checkbox" data-id="e15" data-group="e4"> Medicación habitual / botiquín básico</label>
+  </div>
+
+  <div class="checklist-group">
+    <h3>Electrónica <span class="counter-badge" data-counter-group="e5">0/3</span></h3>
+    <label class="check-item"><input type="checkbox" data-id="e16" data-group="e5"> ⭐ Adaptador de enchufe tipo G</label>
+    <label class="check-item"><input type="checkbox" data-id="e17" data-group="e5"> Cargador portátil (power bank)</label>
+    <label class="check-item"><input type="checkbox" data-id="e18" data-group="e5"> Cargadores de móvil/cámara</label>
+  </div>
+
+  <div class="checklist-group">
+    <h3>Extras del destino <span class="counter-badge" data-counter-group="e6">0/3</span></h3>
+    <label class="check-item"><input type="checkbox" data-id="e19" data-group="e6"> ⭐ Paraguas plegable o chubasquero</label>
+    <label class="check-item"><input type="checkbox" data-id="e20" data-group="e6"> Mochila pequeña para el día</label>
+    <label class="check-item"><input type="checkbox" data-id="e21" data-group="e6"> Botella de agua reutilizable</label>
+  </div>
+</section>
+
+<!-- 7. PRESUPUESTO -->
+<section class="section" id="tab-presupuesto">
+  <h2 class="section-title">Presupuesto</h2>
+
+  <div class="card warn">
+    <h4>⚠️ Desajuste con vuestro presupuesto</h4>
+    <p>Pedisteis ~500€ (sin vuelos ni hotel) para los dos durante 8 días. Una estimación realista en Londres en diciembre (comida, transporte y un par de atracciones de pago) ronda los <b>850-900€</b>. Os dejamos dos tablas: una <b>ajustada</b> a vuestros 500€ priorizando lo gratuito, y otra <b>realista</b> si os queréis dar algún capricho.</p>
+  </div>
+
+  <h3>Plan ajustado a 500€</h3>
+  <table>
+    <tr><th>Categoría</th><th>Estimado</th><th>Notas</th></tr>
+    <tr><td>Comida</td><td>250€</td><td>Meal deals, supermercado, algún fish &amp; chips para llevar — ~15,6€/día/persona</td></tr>
+    <tr><td>Transporte local</td><td>150€</td><td>Contactless, tope diario zonas 1-2 (~£8,90/día/persona)</td></tr>
+    <tr><td>Actividades</td><td>50€</td><td>Priorizar gratis (museos, parques, Sky Garden); 1 extra puntual</td></tr>
+    <tr><td>Compras y extras</td><td>50€</td><td>Imprevistos y souvenirs</td></tr>
+    <tr><td><b>TOTAL</b></td><td><b>500€</b></td><td><i>Para los dos, 8 días</i></td></tr>
+  </table>
+
+  <h3>Plan realista (más holgado)</h3>
+  <table>
+    <tr><th>Categoría</th><th>Estimado</th><th>Notas</th></tr>
+    <tr><td>Comida</td><td>480€</td><td>Mix de pubs y restaurantes — ~30€/día/persona</td></tr>
+    <tr><td>Transporte local</td><td>165€</td><td>Tope diario zonas 1-2</td></tr>
+    <tr><td>Actividades</td><td>150€</td><td>2-3 atracciones de pago (Tower of London, London Eye...)</td></tr>
+    <tr><td>Compras y extras</td><td>80€</td><td>Imprevistos 10% y souvenirs</td></tr>
+    <tr><td><b>TOTAL</b></td><td><b>~875€</b></td><td><i>Para los dos, 8 días</i></td></tr>
+  </table>
+
+  <h3>Tabla de cambio (EUR → GBP)</h3>
+  <p class="lead">Tipo de cambio del 27 de junio de 2026: 1 EUR = 0,8627 GBP. Como faltan varios meses para el viaje, conviene revisar el cambio otra vez cerca de la fecha.</p>
+  <table>
+    <tr><th>EUR</th><th>GBP</th></tr>
+    <tr><td>5€</td><td>£4,31</td></tr>
+    <tr><td>10€</td><td>£8,63</td></tr>
+    <tr><td>20€</td><td>£17,25</td></tr>
+    <tr><td>50€</td><td>£43,14</td></tr>
+    <tr><td>100€</td><td>£86,27</td></tr>
+    <tr><td>200€</td><td>£172,55</td></tr>
+    <tr><td>500€</td><td>£431,36</td></tr>
+  </table>
+</section>
+
+<!-- 8. GASTOS -->
+<section class="section" id="tab-gastos">
+  <h2 class="section-title">Tracker de gastos diarios</h2>
+  <p class="lead no-print">Apunta vuestros gastos reales cada día. Se guarda automáticamente en este dispositivo.</p>
+
+  <div class="tracker no-print" style="overflow-x:auto;">
+    <table class="tracker-table">
+      <tr><th>Día</th><th>Alojamiento</th><th>Comida</th><th>Transporte</th><th>Actividades</th><th>Otros</th><th>Total</th></tr>
+      <tbody id="tracker-body"></tbody>
+    </table>
+    <button class="btn secondary" id="add-row-btn" type="button">+ Añadir día</button>
+    <p id="tracker-total" style="font-weight:700; margin-top:10px;"></p>
+  </div>
+
+  <h2 class="section-title" style="margin-top:32px;">🤝 Gastos compartidos</h2>
+  <p class="lead no-print">Para que volváis sabiendo quién debe qué.</p>
+
+  <div class="split-calc no-print">
+    <div class="row-flex">
+      <input type="text" id="exp-desc" placeholder="Descripción (ej: cena)">
+      <input type="number" id="exp-amount" placeholder="Importe €" step="0.01" style="width:110px;">
+      <select id="exp-payer">
+        <option value="Persona 1">Persona 1</option>
+        <option value="Persona 2">Persona 2</option>
+      </select>
+      <button class="btn" id="add-expense-btn" type="button">Añadir</button>
+    </div>
+    <table>
+      <tr><th>Descripción</th><th>Importe</th><th>Pagó</th></tr>
+      <tbody id="expenses-body"></tbody>
+    </table>
+    <p id="balance-result" style="font-weight:700; margin-top:10px;"></p>
+  </div>
+</section>
+
+<!-- 9. EMERGENCIAS -->
+<section class="section" id="tab-emergencias">
+  <h2 class="section-title">Contactos de emergencia</h2>
+  <div class="card">
+    <h4>🇪🇸 Embajada de España en Londres</h4>
+    <p>39 Chesham Place, Belgravia, London SW1X 8SB</p>
+    <p>Tel: +44 20 7235 5555</p>
+  </div>
+  <div class="card">
+    <h4>🚨 Emergencias</h4>
+    <p>999 o 112 — policía, ambulancia, bomberos</p>
+  </div>
+  <div class="card">
+    <h4>👮 Policía no urgente</h4>
+    <p>101</p>
+  </div>
+  <div class="card">
+    <h4>🏥 NHS no urgente</h4>
+    <p>111</p>
+  </div>
+</section>
+
+<footer class="no-print">
+  Generado con el Organizador de Viajes · Datos marcados con ⚠️ verificar antes del viaje
+</footer>
+
+<script>
+  const VIAJE_KEY = 'viaje-londres-2026-12-05';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('input[type="checkbox"][data-id]').forEach(cb => {
+      cb.checked = localStorage.getItem(`${VIAJE_KEY}-${cb.dataset.id}`) === '1';
+      cb.addEventListener('change', () => {
+        localStorage.setItem(`${VIAJE_KEY}-${cb.dataset.id}`, cb.checked ? '1' : '0');
+        updateCounters();
+      });
+    });
+    updateCounters();
+    loadTracker();
+    if (document.getElementById('tracker-body').children.length === 0) {
+      for (let i = 1; i <= 8; i++) addTrackerRow();
+    }
+    loadSplitExpenses();
+
+    document.getElementById('add-row-btn').addEventListener('click', () => addTrackerRow());
+    document.getElementById('add-expense-btn').addEventListener('click', () => {
+      const desc = document.getElementById('exp-desc').value.trim();
+      const amount = document.getElementById('exp-amount').value;
+      const payer = document.getElementById('exp-payer').value;
+      if (!desc || !amount) return;
+      addExpense(desc, amount, payer);
+      document.getElementById('exp-desc').value = '';
+      document.getElementById('exp-amount').value = '';
+    });
+  });
+
+  function updateCounters() {
+    document.querySelectorAll('[data-counter-group]').forEach(counter => {
+      const group = counter.dataset.counterGroup;
+      const all = document.querySelectorAll(`input[data-group="${group}"]`);
+      const checked = [...all].filter(c => c.checked).length;
+      counter.textContent = `${checked}/${all.length}`;
+    });
+  }
+
+  function addTrackerRow(data) {
+    const tbody = document.getElementById('tracker-body');
+    const idx = tbody.children.length + 1;
+    const tr = document.createElement('tr');
+    tr.className = 'tracker-row';
+    tr.innerHTML = `
+      <td><input class="t-dia" value="${data?.dia ?? ('Día ' + idx)}"></td>
+      <td><input class="t-aloj" type="number" step="0.01" value="${data?.aloj ?? ''}"></td>
+      <td><input class="t-comida" type="number" step="0.01" value="${data?.comida ?? ''}"></td>
+      <td><input class="t-transp" type="number" step="0.01" value="${data?.transp ?? ''}"></td>
+      <td><input class="t-activ" type="number" step="0.01" value="${data?.activ ?? ''}"></td>
+      <td><input class="t-otros" type="number" step="0.01" value="${data?.otros ?? ''}"></td>
+      <td class="t-total">0,00€</td>
+    `;
+    tbody.appendChild(tr);
+    tr.querySelectorAll('input').forEach(inp => inp.addEventListener('input', saveTracker));
+    updateTrackerTotals();
+  }
+
+  function saveTracker() {
+    const rows = [...document.querySelectorAll('.tracker-row')].map(r => ({
+      dia: r.querySelector('.t-dia').value,
+      aloj: r.querySelector('.t-aloj').value,
+      comida: r.querySelector('.t-comida').value,
+      transp: r.querySelector('.t-transp').value,
+      activ: r.querySelector('.t-activ').value,
+      otros: r.querySelector('.t-otros').value,
+    }));
+    localStorage.setItem(`${VIAJE_KEY}-tracker`, JSON.stringify(rows));
+    updateTrackerTotals();
+  }
+
+  function loadTracker() {
+    const saved = JSON.parse(localStorage.getItem(`${VIAJE_KEY}-tracker`) || '[]');
+    saved.forEach(row => addTrackerRow(row));
+  }
+
+  function updateTrackerTotals() {
+    let grandTotal = 0;
+    document.querySelectorAll('.tracker-row').forEach(r => {
+      const vals = ['t-aloj', 't-comida', 't-transp', 't-activ', 't-otros'].map(c => parseFloat(r.querySelector('.' + c).value) || 0);
+      const total = vals.reduce((a, b) => a + b, 0);
+      r.querySelector('.t-total').textContent = total.toFixed(2) + '€';
+      grandTotal += total;
+    });
+    const presupuesto = 500;
+    const diff = presupuesto - grandTotal;
+    document.getElementById('tracker-total').textContent =
+      `Total acumulado: ${grandTotal.toFixed(2)}€ de 500€ presupuestados (${diff >= 0 ? 'quedan ' + diff.toFixed(2) + '€' : 'superado en ' + Math.abs(diff).toFixed(2) + '€'})`;
+  }
+
+  function addExpense(desc, amount, payer) {
+    const expenses = JSON.parse(localStorage.getItem(`${VIAJE_KEY}-expenses`) || '[]');
+    expenses.push({ desc, amount: parseFloat(amount), payer });
+    localStorage.setItem(`${VIAJE_KEY}-expenses`, JSON.stringify(expenses));
+    renderExpenses();
+  }
+
+  function loadSplitExpenses() { renderExpenses(); }
+
+  function renderExpenses() {
+    const expenses = JSON.parse(localStorage.getItem(`${VIAJE_KEY}-expenses`) || '[]');
+    const tbody = document.getElementById('expenses-body');
+    tbody.innerHTML = '';
+    let p1 = 0, p2 = 0;
+    expenses.forEach(e => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${e.desc}</td><td>${e.amount.toFixed(2)}€</td><td>${e.payer}</td>`;
+      tbody.appendChild(tr);
+      if (e.payer === 'Persona 1') p1 += e.amount; else p2 += e.amount;
+    });
+    const total = p1 + p2;
+    const half = total / 2;
+    let result = `Total gastado: ${total.toFixed(2)}€. `;
+    if (p1 > p2) {
+      result += `Persona 2 debe a Persona 1: ${(p1 - half).toFixed(2)}€`;
+    } else if (p2 > p1) {
+      result += `Persona 1 debe a Persona 2: ${(p2 - half).toFixed(2)}€`;
+    } else {
+      result += `Estáis a la par.`;
+    }
+    document.getElementById('balance-result').textContent = expenses.length ? result : '';
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js'));
+  }
+</script>
+</body>
+</html>
