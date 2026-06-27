@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Organizador de Viajes//ES
+BEGIN:VEVENT
+DTSTART:20261205
+DTEND:20261206
+SUMMARY:Salida a Londres
+DESCRIPTION:Viaje a Londres - pareja - llegada y check-in. Recordad: ETA aprobada y pasaporte en vigor.
+LOCATION:Heathrow Airport, London, UK
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261206
+DTEND:20261207
+SUMMARY:Día 2 — Londres: Big Ben + Westminster Abbey y Southbank Christmas Market
+DESCRIPTION:Mañana: Big Ben y Westminster Abbey (exterior gratis). Comida: Borough Market. Tarde: paseo South Bank, London Eye opcional. Noche: Southbank Centre Christmas Market.
+LOCATION:Big Ben, London, UK
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261207
+DTEND:20261208
+SUMMARY:Día 3 — Londres: Tower of London + Sky Garden
+DESCRIPTION:Mañana: Tower of London (exterior) y Tower Bridge. Comida: pub cerca de la Torre. Tarde: St Paul's Cathedral (exterior) y Sky Garden (reserva previa gratuita). Noche: cena en la City.
+LOCATION:Tower of London, UK
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261208
+DTEND:20261209
+SUMMARY:Día 4 — Londres: British Museum + Covent Garden + Leicester Square
+DESCRIPTION:Mañana: British Museum (gratis). Comida: Chinatown. Tarde: Covent Garden Market y Leicester Square Christmas Market. Noche: Soho.
+LOCATION:British Museum, London, UK
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261209
+DTEND:20261210
+SUMMARY:Día 5 — Londres: Camden Market + Primrose Hill
+DESCRIPTION:Mañana: Camden Market y Regent's Canal. Comida: street food en Camden. Tarde: Primrose Hill (vistas gratis del skyline). Noche: cena cerca del alojamiento.
+LOCATION:Camden Market, London, UK
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261210
+DTEND:20261211
+SUMMARY:Día 6 — Londres: Winter Wonderland + Notting Hill
+DESCRIPTION:Mañana: Winter Wonderland en Hyde Park (entrada gratis). Tarde: Notting Hill y Portobello Road Market. Noche: Buckingham Palace y St James's Park.
+LOCATION:Hyde Park, London, UK
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261211
+DTEND:20261212
+SUMMARY:Día 7 — Londres: Excursión a Greenwich + Shoreditch
+DESCRIPTION:Mañana: Royal Observatory Greenwich y línea del meridiano. Comida: Greenwich Market. Tarde: Shoreditch (arte urbano). Noche: cena y copas en Shoreditch.
+LOCATION:Royal Observatory, Greenwich, London, UK
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261212
+DTEND:20261213
+SUMMARY:Vuelta de Londres
+DESCRIPTION:Último paseo y compras en Oxford Street. Check-out y traslado al aeropuerto. Calcular 3h de margen antes del vuelo.
+LOCATION:Heathrow Airport, London, UK
+END:VEVENT
+END:VCALENDAR
