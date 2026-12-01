@@ -20,9 +20,9 @@ const URL = `http://localhost:${PORT}/`
 
 test.beforeAll(async () => {
   site = mkdtempSync(join(tmpdir(), 'londres-site-'))
-  // La versión publicada hoy (antes del cambio), tal y como está en la rama main
+  // La versión publicada antes del rediseño (último commit de la app vieja)
   for (const f of ['index.html', 'service-worker.js', 'manifest.json']) {
-    writeFileSync(join(site, f), execSync(`git show main:${f}`, { cwd: ROOT }))
+    writeFileSync(join(site, f), execSync(`git show 4ab6f4b:${f}`, { cwd: ROOT }))
   }
   for (const f of ['favicon.ico', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png']) copyFileSync(join(ROOT, f), join(site, f))
   server = createServer((req, res) => {
