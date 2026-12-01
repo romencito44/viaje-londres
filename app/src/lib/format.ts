@@ -9,5 +9,5 @@ export const dayShort = (iso: string) => `${cap(weekdayShort.format(d(iso)).repl
 export const shortDate = (isoDateTime: string) =>
   new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', timeZone: 'Europe/London' }).format(new Date(isoDateTime)).replace('.', '')
 export const eur = (n: number) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 }).format(n)
-export const gbp = (n: number) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'GBP', minimumFractionDigits: 2 }).format(n)
+export const gbp = (n: number) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'GBP', currencyDisplay: 'narrowSymbol', minimumFractionDigits: 2 }).format(n)
 export const deg = (n: number) => `${Math.round(n)}°`
