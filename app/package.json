@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:node": "node --test scripts/",
     "publish:site": "node scripts/publish.mjs",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "prebuild": "node scripts/copy-icons.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
