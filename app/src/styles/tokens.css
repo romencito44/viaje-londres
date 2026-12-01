@@ -27,7 +27,7 @@
 
   --font: "Instrument Sans", Inter, system-ui, -apple-system, sans-serif;
   --serif: "Instrument Serif", Georgia, serif;
-  --fs-greet: clamp(30px, 8.2vw, 40px);
+  --fs-greet: clamp(26px, 6.8vw, 32px); /* el estilo fija el saludo a 24-28px en el móvil */
   --fs-title: 24px;
   --fs-kpi: 28px;
   --fs-section: 16px;

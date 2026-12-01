@@ -6,7 +6,7 @@ import Lista from './screens/Lista'
 import Gastos from './screens/Gastos'
 import Mas from './screens/Mas'
 
-const SCREENS: Record<Tab, () => React.ReactNode> = { hoy: Hoy, itinerario: Itinerario, lista: Lista, gastos: Gastos, mas: Mas }
+const SCREENS: Record<Tab, React.ComponentType> = { hoy: Hoy, itinerario: Itinerario, lista: Lista, gastos: Gastos, mas: Mas }
 
 function tabFromHash(): Tab {
   const id = window.location.hash.replace(/^#\/?/, '').split('/')[0]

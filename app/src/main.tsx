@@ -5,6 +5,9 @@ import './styles/tokens.css'
 import './styles/base.css'
 import './styles/components.css'
 import App from './App'
+import { registerSW } from './registerSW'
+
+registerSW()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

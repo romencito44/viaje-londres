@@ -11,10 +11,10 @@ export default defineConfig({
       registerType: 'autoUpdate',
       filename: 'service-worker.js',
       manifest: false,
-      injectRegister: 'script',
+      injectRegister: null,
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,ico,json,woff2,svg}'],
-        skipWaiting: true,
+        skipWaiting: false, // se activa al recibir SKIP_WAITING desde la app (Safari ignora el skipWaiting temprano)
         clientsClaim: true,
         cleanupOutdatedCaches: true,
         navigateFallback: 'index.html',
