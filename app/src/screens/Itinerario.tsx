@@ -5,8 +5,11 @@ import { dayShort } from '../lib/format'
 import { useWeather } from '../lib/useLive'
 import { DayNotes, DayPlan } from '../components/DayPlan'
 import { WeatherLine, Freshness } from '../components/Weather'
+import { useNow } from '../lib/useNow'
 
-export default function Itinerario({ now = new Date() }: { now?: Date }) {
+export default function Itinerario({ now: fixed }: { now?: Date }) {
+  const live = useNow()
+  const now = fixed ?? live
   const st = todayState(now)
   const todayIdx = st.phase === 'durante' ? st.dayIndex : st.phase === 'antes' ? 0 : -1
   const [open, setOpen] = useState<number>(todayIdx)

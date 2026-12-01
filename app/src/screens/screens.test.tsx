@@ -29,6 +29,7 @@ describe('Hoy', () => {
   })
 
   it('labels offline weather with its date', async () => {
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
     render(<Hoy now={new Date('2026-12-08T10:00:00Z')} />)
     expect(await screen.findByText(/sin conexión · previsión del 1 dic/)).toBeInTheDocument()
   })

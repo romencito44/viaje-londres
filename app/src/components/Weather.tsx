@@ -17,5 +17,6 @@ export function WeatherLine({ w, date }: { w: Cached<DayWeather[]>; date: string
 
 export function Freshness({ w }: { w: Cached<unknown> }) {
   if (w.source === 'red') return null
-  return <span className="fresh">sin conexión · previsión del {shortDate(w.fetchedAt)}</span>
+  const offline = typeof navigator !== 'undefined' && navigator.onLine === false
+  return <span className="fresh">{offline ? 'sin conexión · ' : ''}previsión del {shortDate(w.fetchedAt)}</span>
 }

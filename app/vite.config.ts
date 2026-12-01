@@ -14,7 +14,7 @@ export default defineConfig({
       injectRegister: null,
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,ico,json,woff2,svg}'],
-        skipWaiting: false, // se activa al recibir SKIP_WAITING desde la app (Safari ignora el skipWaiting temprano)
+        skipWaiting: true, // con registerType autoUpdate el plugin lo fuerza igualmente
         clientsClaim: true,
         cleanupOutdatedCaches: true,
         navigateFallback: 'index.html',

@@ -40,7 +40,7 @@ export function exportData(): string {
   return JSON.stringify({ trip: PREFIX, version: 1, exportedAt: new Date().toISOString(), data })
 }
 
-export function importData(text: string): { ok: true; count: number } | { ok: false; error: string } {
+export function importData(text: string, opts: { dryRun?: boolean } = {}): { ok: true; count: number } | { ok: false; error: string } {
   let parsed: unknown
   try {
     parsed = JSON.parse(text)
@@ -55,6 +55,7 @@ export function importData(text: string): { ok: true; count: number } | { ok: fa
   if (entries.some(([k, v]) => !k.startsWith(`${PREFIX}-`) || typeof v !== 'string')) {
     return { ok: false, error: 'La copia tiene datos que no reconozco.' }
   }
+  if (opts.dryRun) return { ok: true, count: entries.length }
   for (const [k, v] of entries) localStorage.setItem(k, v as string)
   notify('*')
   return { ok: true, count: entries.length }

@@ -53,6 +53,13 @@ export default function Mas() {
     catch { setResult({ ok: false, msg: 'No se pudo copiar. Usa «Descargar archivo».' }) }
   }
   function doImport(raw: string) {
+    const check = importData(raw, { dryRun: true })
+    if (!check.ok) { setResult({ ok: false, msg: check.error }); return }
+    const hasData = Object.keys(localStorage).some(k => k.startsWith(`${TRIP.key}-`) && !k.includes('-live-'))
+    if (hasData && !window.confirm('La copia sustituirá los checks y gastos que coincidan en este móvil. ¿Seguir?')) {
+      setResult({ ok: false, msg: 'Importación cancelada. No se ha cambiado nada.' })
+      return
+    }
     const r = importData(raw)
     setResult(r.ok ? { ok: true, msg: `Datos recuperados (${r.count}).` } : { ok: false, msg: r.error })
   }
@@ -125,7 +132,7 @@ export default function Mas() {
       </Group>
 
       <Group title="Copia de los datos">
-        <p className="small">Vuestros checks y gastos se guardan solo en este móvil. Haced una copia por si acaso, o pasadla al otro móvil.</p>
+        <p className="small">Vuestros checks y gastos se guardan solo en este móvil. Haced una copia por si acaso. Si la importáis en el otro móvil, sustituye lo que ese móvil tenga apuntado.</p>
         <div className="btn-row">
           <button className="btn" onClick={download}>Descargar archivo</button>
           <button className="btn secondary" onClick={copy}>Copiar</button>
@@ -133,7 +140,7 @@ export default function Mas() {
         <label className="field"><span>Pega aquí una copia</span><textarea rows={3} value={text} onChange={e => setText(e.target.value)} /></label>
         <div className="btn-row">
           <button className="btn secondary" onClick={() => doImport(text)} disabled={!text.trim()}>Importar</button>
-          <label className="btn ghost file">Desde archivo<input type="file" accept="application/json,.json,.txt" onChange={e => fromFile(e.target.files?.[0])} /></label>
+          <label className="btn ghost file">Desde archivo<input type="file" accept="application/json,.json,.txt" onChange={e => { fromFile(e.target.files?.[0]); e.target.value = '' }} /></label>
         </div>
         <p data-testid="import-result" role="status" className={result ? (result.ok ? 'small ok' : 'small neg') : 'small'}>{result?.msg}</p>
       </Group>

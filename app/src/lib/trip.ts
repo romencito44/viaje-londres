@@ -79,7 +79,7 @@ export const DAYS: Day[] = [
     date: '2026-12-05', title: 'Llegada', zone: 'Paddington y luces del centro',
     slots: [
       { when: 'llegada', text: 'Vuelo TFS 11:15 → Stansted 15:40. Stansted Express a Liverpool Street (~50 min) y Elizabeth line hasta Paddington (~12 min).', place: P.stansted },
-      { when: 'tarde', text: 'Check-in en el Westpoint Hotel (~17:30).', place: P.hotel },
+      { when: 'tarde', text: 'Check-in en el Westpoint Hotel (~18:30, contando el control de pasaportes).', place: P.hotel },
       { when: 'noche', text: 'Paseo de luces navideñas por Oxford Street y Regent Street; cena por la zona.', siteIds: ['s07', 's06'] },
     ],
     tip: 'Pagad el metro con la tarjeta o el móvil en contactless: no hace falta comprar billete.',
@@ -132,7 +132,7 @@ export const DAYS: Day[] = [
       { when: 'tarde', text: 'Camden Town y paseo por Regent’s Canal.', siteIds: ['s04'] },
       { when: 'noche', text: 'Cena tranquila cerca del hotel.' },
     ],
-    tip: 'Notting Hill está a una parada de Paddington: id temprano para pillar el mercado abierto.',
+    tip: 'Notting Hill Gate está a dos paradas de Paddington (Circle o District): id temprano para pillar el mercado abierto.',
   },
   {
     date: '2026-12-11', title: 'West End', zone: 'Soho, Covent Garden y Mayfair',
@@ -258,7 +258,7 @@ export const PRESUPUESTO = {
 }
 
 export const TRAYECTOS = [
-  { title: 'Stansted → hotel', steps: ['Stansted Express hasta Liverpool Street (~50 min, cada 15–30 min). Se paga con contactless o en la app.', 'Elizabeth line de Liverpool Street a Paddington (~12 min).', '5 min a pie hasta Sussex Gardens.'], total: '~1 h 30 min' },
+  { title: 'Stansted → hotel', steps: ['Stansted Express hasta Liverpool Street (~50 min, cada 15–30 min). Se paga con contactless o en la app.', 'Elizabeth line de Liverpool Street a Paddington (~12 min).', '5 min a pie hasta Sussex Gardens.'], total: '~2 h desde que aterrizáis' },
   { title: 'Hotel → Stansted', steps: ['Salir a las 10:15.', 'Elizabeth line de Paddington a Liverpool Street (~12 min).', 'Stansted Express hasta el aeropuerto (~50 min).'], total: 'Llegada ~11:45 para el vuelo de las 13:50' },
   { title: 'Hotel → Oxford', steps: ['Tren GWR desde Paddington (~1 h).', 'Comprad ida y vuelta en el día (off-peak, después de las 9:30).'], total: '~1 h' },
 ]

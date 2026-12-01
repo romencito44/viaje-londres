@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:node": "node --test scripts/",
+    "test:node": "node --test scripts/publish.test.mjs",
     "publish:site": "node scripts/publish.mjs",
     "e2e": "playwright test",
     "prebuild": "node scripts/copy-icons.mjs"

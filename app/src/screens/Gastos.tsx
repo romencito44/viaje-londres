@@ -41,6 +41,7 @@ export default function Gastos() {
   }
 
   function remove(i: number) {
+    if (!window.confirm(`¿Borrar «${list[i].desc}»?`)) return
     const next = list.slice()
     next.splice(i, 1)
     save(next)

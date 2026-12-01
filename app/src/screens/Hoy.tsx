@@ -8,10 +8,13 @@ import { balance, normalizeExpenses, trackerTotalEur, type TrackerRow } from '..
 import { DayNotes, DayPlan, currentSlot } from '../components/DayPlan'
 import { WeatherLine, Freshness } from '../components/Weather'
 import { Check } from '../components/Check'
+import { useNow } from '../lib/useNow'
 
 const londonHour = (now: Date) => +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Europe/London' }).format(now)
 
-export default function Hoy({ now = new Date() }: { now?: Date }) {
+export default function Hoy({ now: fixed }: { now?: Date }) {
+  const live = useNow()
+  const now = fixed ?? live
   const state = todayState(now)
   const w = useWeather()
   useStorageVersion()
